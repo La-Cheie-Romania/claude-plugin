@@ -5,7 +5,7 @@ description: Publish a property request ("cerere") on La Cheie so agents and own
 
 # Publish a property request on La Cheie
 
-A request is a public post on lacheie.ro saying what someone wants to buy or rent. Agents and owners reply with listings that match. Publishing a request is free.
+A request is a public post on lacheie.ro saying what someone wants to buy or rent. Agents and owners can reply with matching listings. Publishing a request is free. When the user asks only for a draft, keep it in the conversation.
 
 ## Before publishing
 
@@ -15,7 +15,7 @@ A request is a public post on lacheie.ro saying what someone wants to buy or ren
 
 ## Publish
 
-- Call `publish_request` only after that confirmation. The first time, Claude asks the user to sign in to their La Cheie account; the call continues by itself afterwards.
+- Call `publish_request` only after that confirmation. If sign-in is needed, the assistant asks the user to connect their La Cheie account. Check the result after sign-in. If the outcome is uncertain, use `list_my_requests` before retrying.
 - The locality must be an exact name. If the tool reports an unknown or ambiguous place, show its suggestions and ask the user; do not guess.
 - When it succeeds, give the user the request's `url` and tell them replies from agents and owners appear on that page. Do not promise that anyone will contact them or by when.
 - If the result says `already_published`, the same request was sent a moment ago: give the existing link instead of trying again.
@@ -24,4 +24,4 @@ A request is a public post on lacheie.ro saying what someone wants to buy or ren
 
 - `list_my_requests` lists what the user has published and how many replies each has; `get_request` shows the replies and the listings attached to them.
 - Editing or removing a request is done on lacheie.ro, from the user's profile.
-- Listings of properties for sale or rent cannot be published through Claude. Owners publish them on lacheie.ro, from their account.
+- Owners publish listings of properties for sale or rent on lacheie.ro from their account. This connector publishes requests from buyers and tenants.
